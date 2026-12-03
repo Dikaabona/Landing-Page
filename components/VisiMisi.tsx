@@ -2,6 +2,8 @@
 import React from 'react';
 import { Eye, ShieldCheck, Zap, Heart } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import VantaBackground from './VantaBackground';
+import RoughHighlight from './RoughHighlight';
 
 const VisiMisi: React.FC = () => {
   const { language } = useLanguage();
@@ -58,8 +60,22 @@ const VisiMisi: React.FC = () => {
     <section className="py-24 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-900 rounded-[40px] p-6 sm:p-10 lg:p-20 relative overflow-hidden">
-          {/* Accent decoration */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/10 blur-[100px] rounded-full -mr-32 -mt-32"></div>
+          {/* Interactive Vanta.js FOG Background */}
+          <VantaBackground
+            effect="fog"
+            className="absolute inset-0 w-full h-full z-0 opacity-85"
+            options={{
+              highlightColor: 0xeab308,
+              midtoneColor: 0x334155,
+              lowlightColor: 0x0f172a,
+              baseColor: 0x0f172a,
+              blurFactor: 0.65,
+              speed: 0.7,
+              zoom: 0.9,
+            }}
+          />
+          {/* Subtle dark scrim for high text contrast */}
+          <div className="absolute inset-0 bg-slate-900/45 pointer-events-none z-[1]"></div>
           
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 relative z-10">
             <div className="text-left">
@@ -73,10 +89,22 @@ const VisiMisi: React.FC = () => {
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-6 sm:mb-8 leading-tight">
                 {current.title}
               </h2>
-              <div className="p-6 sm:p-8 bg-slate-800/50 rounded-2xl sm:rounded-3xl border border-slate-700">
-                <p className="text-sm sm:text-xl text-slate-300 italic font-medium">
-                  "{current.quote}"
-                </p>
+              <div className="relative isolate p-6 sm:p-8 bg-slate-900/60 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-slate-700/80">
+                <RoughHighlight
+                  type="bracket"
+                  brackets={['left', 'right']}
+                  color="#eab308"
+                  strokeWidth={2}
+                  padding={[2, 4]}
+                  delay={250}
+                  multiline={false}
+                  display="block"
+                  triggerKey={language}
+                >
+                  <p className="px-3 sm:px-4 text-sm sm:text-xl text-slate-200 italic font-medium leading-relaxed">
+                    "{current.quote}"
+                  </p>
+                </RoughHighlight>
               </div>
             </div>
             

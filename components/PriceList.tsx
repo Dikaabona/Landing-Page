@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 import { PricePlan, defaultPricePlans, calculateDiscountPercentage } from './priceData';
 import { supabase } from '../lib/supabase';
+import RoughHighlight from './RoughHighlight';
 
 export const PriceList: React.FC = () => {
   const { language, t } = useLanguage();
@@ -64,8 +65,23 @@ export const PriceList: React.FC = () => {
             {language === 'en' ? 'PRICE PLANS & INVESTMENT' : 'PAKET HARGA & INVESTASI'}
           </h2>
 
-          <h3 className="text-[24px] sm:text-4xl md:text-5xl font-[900] text-slate-900 leading-tight">
-            {t('price.title')}
+          <h3 className="relative isolate text-[24px] sm:text-4xl md:text-5xl font-[900] text-slate-900 leading-[1.35] sm:leading-tight">
+            {language === 'en' ? (
+              <>
+                Invest in Your{' '}
+                <RoughHighlight type="underline" color="#eab308" strokeWidth={2.5} padding={[0, 2, 2, 2]} delay={200} triggerKey={language}>
+                  Brand Growth
+                </RoughHighlight>
+              </>
+            ) : (
+              <>
+                Investasikan{' '}
+                <RoughHighlight type="underline" color="#eab308" strokeWidth={2.5} padding={[0, 2, 2, 2]} delay={200} triggerKey={language}>
+                  Pertumbuhan Brand
+                </RoughHighlight>{' '}
+                Anda
+              </>
+            )}
           </h3>
         </div>
 

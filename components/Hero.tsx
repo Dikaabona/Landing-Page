@@ -1,9 +1,11 @@
 
 import React from 'react';
 import { useLanguage } from './LanguageContext';
+import VantaBackground from './VantaBackground';
+import RoughHighlight from './RoughHighlight';
 
 const Hero: React.FC = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const partnerLogos = [
     { id: '1_CiIIdbumTS3cKcPwjWX7DFmrq7w0NXA', name: 'TikTok Shop Partner' },
     { id: '1BwBvKarXHrO3y1G34q4EMsSgNlsRqTSC', name: 'TikTok Marketing Partner' },
@@ -12,20 +14,44 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative pt-36 pb-12 lg:pt-44 overflow-hidden bg-white">
-      {/* Elegant Background Decor */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-[5%] w-[45%] h-[55%] bg-yellow-100/40 blur-[130px] rounded-full"></div>
-        <div className="absolute top-[15%] right-0 w-[40%] h-[50%] bg-amber-50/50 blur-[150px] rounded-full"></div>
-        <div className="absolute bottom-0 left-[20%] w-[55%] h-[45%] bg-slate-100/60 blur-[160px] rounded-full"></div>
+      {/* Interactive Vanta.js 3D Network Background */}
+      <VantaBackground
+        effect="net"
+        className="absolute inset-0 w-full h-full z-0 opacity-75"
+        options={{
+          backgroundColor: 0xffffff,
+          color: 0xeab308,
+          points: 9.0,
+          maxDistance: 21.0,
+          spacing: 19.0,
+          showDots: true,
+        }}
+      />
+
+      {/* Contrast Veil & Bottom Fade to preserve crisp headline legibility */}
+      <div className="absolute inset-0 pointer-events-none z-[1]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.35)_60%,rgba(255,255,255,0.9)_100%)]"></div>
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
+        <div className="absolute top-0 left-[5%] w-[45%] h-[55%] bg-yellow-100/35 blur-[130px] rounded-full"></div>
+        <div className="absolute top-[15%] right-0 w-[40%] h-[50%] bg-amber-50/40 blur-[150px] rounded-full"></div>
       </div>
       
       <div className="max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-14 relative z-10">
         <div className="text-center">
           {/* Heading - Enlarged, wider bound with fluid line-wrap */}
-          <h1 className="text-[26px] xs:text-[32px] sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-[900] text-slate-900 leading-[1.2] mb-6 sm:mb-10 tracking-tight px-2 max-w-[1600px] mx-auto select-none">
+          <h1 className="relative isolate text-[26px] xs:text-[32px] sm:text-6xl md:text-7xl lg:text-[76px] xl:text-[84px] font-[900] text-slate-900 leading-[1.35] sm:leading-[1.2] mb-6 sm:mb-10 tracking-tight px-2 max-w-[1600px] mx-auto select-none">
             {t('hero.title1')}
-            <span className="inline-block text-yellow-500 hover:scale-[1.01] transition-transform duration-300">
-              {t('hero.titleAccent')}
+            <span className="inline text-yellow-500">
+              <RoughHighlight
+                type="underline"
+                color="#eab308"
+                strokeWidth={3}
+                padding={[0, 2, 2, 2]}
+                delay={350}
+                triggerKey={language}
+              >
+                {t('hero.titleAccent')}
+              </RoughHighlight>
             </span>
             {t('hero.title2')}
           </h1>

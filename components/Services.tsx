@@ -2,6 +2,7 @@
 import React from 'react';
 import { Video, Megaphone, Share2, BarChart3, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import RoughHighlight from './RoughHighlight';
 
 interface ServiceCardProps {
   title: string;
@@ -138,7 +139,24 @@ const Services: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4">{current.badge}</h2>
-          <h3 className="text-[24px] sm:text-4xl md:text-5xl font-[900] text-slate-900 mb-6 sm:mb-8 leading-tight px-4">{current.title}</h3>
+          <h3 className="relative isolate text-[24px] sm:text-4xl md:text-5xl font-[900] text-slate-900 mb-6 sm:mb-8 leading-[1.35] sm:leading-tight px-4">
+            {language === 'en' ? (
+              <>
+                <RoughHighlight type="highlight" color="rgba(254, 240, 138, 0.72)" padding={[2, 4]} delay={200} className="whitespace-nowrap" triggerKey={language}>
+                  All-in-One
+                </RoughHighlight>{' '}
+                Solutions For Your Digital Growth
+              </>
+            ) : (
+              <>
+                Solusi{' '}
+                <RoughHighlight type="highlight" color="rgba(254, 240, 138, 0.72)" padding={[2, 4]} delay={200} className="whitespace-nowrap" triggerKey={language}>
+                  All-in-One
+                </RoughHighlight>{' '}
+                Untuk Pertumbuhan Digital Anda
+              </>
+            )}
+          </h3>
           <p className="text-sm sm:text-lg md:text-xl text-slate-500 leading-relaxed max-w-3xl mx-auto px-4">
             {current.desc}
           </p>

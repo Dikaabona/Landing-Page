@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Instagram } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import RoughHighlight from './RoughHighlight';
 
 const Contact: React.FC = () => {
   const { language } = useLanguage();
@@ -60,7 +61,25 @@ const Contact: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-16">
           <div>
             <h2 className="text-yellow-600 font-bold tracking-wider uppercase text-sm mb-4">{current.badge}</h2>
-            <h3 className="text-4xl font-extrabold text-slate-900 mb-8">{current.title}</h3>
+            <h3 className="relative isolate text-3xl sm:text-4xl font-extrabold text-slate-900 mb-8 leading-[1.35] sm:leading-tight">
+              {language === 'en' ? (
+                <>
+                  Let&apos;s Start Your{' '}
+                  <RoughHighlight type="underline" color="#eab308" strokeWidth={2.5} padding={[0, 2, 2, 2]} delay={200} triggerKey={language}>
+                    Business Growth
+                  </RoughHighlight>{' '}
+                  Journey
+                </>
+              ) : (
+                <>
+                  Mari Mulai Perjalanan{' '}
+                  <RoughHighlight type="underline" color="#eab308" strokeWidth={2.5} padding={[0, 2, 2, 2]} delay={200} triggerKey={language}>
+                    Growth Bisnis
+                  </RoughHighlight>{' '}
+                  Anda
+                </>
+              )}
+            </h3>
             
             <div className="space-y-8 mb-12">
               <a 

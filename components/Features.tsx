@@ -2,6 +2,7 @@
 import React from 'react';
 import { Database, Award, Layers, PieChart, LucideIcon } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import RoughHighlight from './RoughHighlight';
 
 interface FeatureItem {
   title: string;
@@ -50,7 +51,23 @@ const Features: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-slate-400 font-bold tracking-widest uppercase text-xs mb-4">{current.badge}</h2>
-          <h3 className="text-3xl sm:text-5xl font-[900] text-slate-900 leading-tight">{current.title}</h3>
+          <h3 className="relative isolate text-3xl sm:text-5xl font-[900] text-slate-900 leading-[1.35] sm:leading-tight">
+            {language === 'en' ? (
+              <>
+                Reasons Why Brands{' '}
+                <RoughHighlight type="highlight" color="rgba(254, 240, 138, 0.72)" padding={[2, 4]} delay={200} triggerKey={language}>
+                  Trust Us
+                </RoughHighlight>
+              </>
+            ) : (
+              <>
+                Alasan Mengapa Brand{' '}
+                <RoughHighlight type="highlight" color="rgba(254, 240, 138, 0.72)" padding={[2, 4]} delay={200} triggerKey={language}>
+                  Mempercayai Kami
+                </RoughHighlight>
+              </>
+            )}
+          </h3>
         </div>
         
         {/* Updated grid: grid-cols-2 for mobile to make them "sejajar" */}
