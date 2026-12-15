@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Send, FileText, Video, User, Mail, MapPin, Phone, DollarSign, Calendar, Briefcase, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useLanguage } from './LanguageContext';
+import { setupItems } from './LivestreamSetup';
 
 const CareerForm: React.FC = () => {
   const { language } = useLanguage();
@@ -166,37 +167,124 @@ const CareerForm: React.FC = () => {
     );
   }
 
-  return (
-    <div className="min-h-screen pt-20 sm:pt-32 pb-10 sm:pb-20 bg-slate-50">
-      <div className="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="text-center mb-6 sm:mb-12">
-          <h1 className="text-2xl sm:text-5xl font-black text-slate-900 leading-tight">
-            {language === 'en' ? 'Join Us at ' : 'Bergabung Bersama '}
-            <span className="text-yellow-500">Visibel Agency</span>
-          </h1>
-        </div>
+  const collagePhotos = [setupItems[0], setupItems[1], setupItems[3]];
 
-        {error && (
-          <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-6 rounded-2xl flex items-center justify-between animate-fade-in shadow-sm">
-            <div className="flex items-center">
-              <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
-                <CheckCircle2 size={24} className="rotate-180" />
+  return (
+    <div className="min-h-screen pt-24 sm:pt-32 pb-12 sm:pb-20 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 className="sr-only">Join Us - Visibel Agency</h1>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-start">
+          {/* Left Column: Yellow "JOIN Us" editorial poster with Our Livestream Setup photos */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center lg:items-start">
+            <div className="relative w-full max-w-[330px] sm:max-w-[420px] lg:max-w-none aspect-square select-none">
+              {/* Massive staggered condensed "JOIN" in Visibel Yellow */}
+              <svg
+                viewBox="0 0 420 420"
+                className="w-full h-full drop-shadow-[0_10px_28px_rgba(234,179,8,0.14)]"
+                aria-hidden="true"
+              >
+                {/* J */}
+                <path
+                  fill="#eab308"
+                  d="M 12 18 H 98 V 202 C 98 230 78 248 52 248 C 26 248 10 230 10 202 V 178 H 46 V 200 C 46 210 50 216 54 216 C 58 216 62 210 62 200 V 50 H 12 Z"
+                />
+                {/* O */}
+                <path
+                  fill="#eab308"
+                  fillRule="evenodd"
+                  d="M 165 8 A 53 53 0 0 1 218 61 V 319 A 53 53 0 0 1 112 319 V 61 A 53 53 0 0 1 165 8 Z M 165 44 A 19 19 0 0 0 146 63 V 317 A 19 19 0 0 0 184 317 V 63 A 19 19 0 0 0 165 44 Z"
+                />
+                {/* I */}
+                <rect x="234" y="12" width="40" height="294" rx="2" fill="#eab308" />
+                {/* N */}
+                <path
+                  fill="#eab308"
+                  d="M 290 16 H 330 L 372 288 V 16 H 408 V 406 H 368 L 326 134 V 406 H 290 Z"
+                />
+              </svg>
+
+              {/* Photo 1 from Our Livestream Setup (bridging J & O) */}
+              <div className="absolute top-[27%] left-[21%] w-[29%] aspect-square rounded-md overflow-hidden shadow-[0_14px_30px_rgba(15,23,42,0.22)] ring-2 ring-white bg-slate-100">
+                <img
+                  src={`https://lh3.googleusercontent.com/d/${collagePhotos[0].id}`}
+                  alt={language === 'en' ? collagePhotos[0].titleEn : collagePhotos[0].titleId}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      'https://images.unsplash.com/photo-1598550476439-6847785fce66?auto=format&fit=crop&q=80&w=800';
+                  }}
+                />
               </div>
-              <div>
-                <p className="text-red-700 font-black text-lg">
-                  {language === 'en' ? 'Failed to submit application.' : 'Gagal mengirim lamaran.'}
-                </p>
-                <p className="text-red-600 text-xs font-bold leading-tight">{error}</p>
+
+              {/* Photo 2 from Our Livestream Setup (bridging O & I) */}
+              <div className="absolute top-[46%] left-[42%] w-[20%] aspect-square rounded-md overflow-hidden shadow-[0_14px_30px_rgba(15,23,42,0.24)] ring-2 ring-white bg-slate-100 z-10">
+                <img
+                  src={`https://lh3.googleusercontent.com/d/${collagePhotos[1].id}`}
+                  alt={language === 'en' ? collagePhotos[1].titleEn : collagePhotos[1].titleId}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      'https://images.unsplash.com/photo-1598550476439-6847785fce66?auto=format&fit=crop&q=80&w=800';
+                  }}
+                />
               </div>
+
+              {/* Photo 3 from Our Livestream Setup (inside lower O) */}
+              <div className="absolute top-[58%] left-[34%] w-[18%] aspect-[4/5] rounded-md overflow-hidden shadow-[0_14px_30px_rgba(15,23,42,0.22)] ring-2 ring-white bg-slate-100">
+                <img
+                  src={`https://lh3.googleusercontent.com/d/${collagePhotos[2].id}`}
+                  alt={language === 'en' ? collagePhotos[2].titleEn : collagePhotos[2].titleId}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.src =
+                      'https://images.unsplash.com/photo-1598550476439-6847785fce66?auto=format&fit=crop&q=80&w=800';
+                  }}
+                />
+              </div>
+
+              {/* Handwritten "Us" script layered over the thick yellow I bar */}
+              <span
+                style={{ fontFamily: "'Caveat', cursive" }}
+                className="absolute top-[19%] left-[54%] text-white font-bold text-4xl sm:text-5xl xl:text-6xl leading-none -rotate-6 pointer-events-none drop-shadow-[0_2px_10px_rgba(15,23,42,0.24)] z-20"
+              >
+                Us
+              </span>
             </div>
-            <button 
-              onClick={() => setError(null)}
-              className="bg-white/50 text-red-500 px-4 py-2 rounded-xl text-xs font-bold border border-red-200 hover:bg-white transition-all shadow-sm"
-            >
-              {language === 'en' ? 'Close' : 'Tutup'}
-            </button>
+
+            <p className="mt-4 sm:mt-6 text-sm sm:text-base text-slate-600 font-medium leading-relaxed text-center lg:text-left max-w-md">
+              {language === 'en'
+                ? 'Grow your creative career with Visibel Agency alongside our live streaming, content creator, and digital marketing teams.'
+                : 'Bangun karir kreatifmu bersama tim live streaming, konten kreator, dan digital marketing Visibel Agency.'}
+            </p>
           </div>
-        )}
+
+          {/* Right Column: Registration Form */}
+          <div className="lg:col-span-7">
+            {error && (
+              <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-6 rounded-2xl flex items-center justify-between animate-fade-in shadow-sm">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-500 mr-4">
+                    <CheckCircle2 size={24} className="rotate-180" />
+                  </div>
+                  <div>
+                    <p className="text-red-700 font-black text-lg">
+                      {language === 'en' ? 'Failed to submit application.' : 'Gagal mengirim lamaran.'}
+                    </p>
+                    <p className="text-red-600 text-xs font-bold leading-tight">{error}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setError(null)}
+                  className="bg-white/50 text-red-500 px-4 py-2 rounded-xl text-xs font-bold border border-red-200 hover:bg-white transition-all shadow-sm"
+                >
+                  {language === 'en' ? 'Close' : 'Tutup'}
+                </button>
+              </div>
+            )}
 
         <div className="bg-white rounded-[24px] sm:rounded-[40px] shadow-2xl shadow-yellow-900/10 border border-slate-100 overflow-hidden">
           <div className="bg-yellow-500 p-4 sm:p-6 text-slate-900">
@@ -365,6 +453,8 @@ const CareerForm: React.FC = () => {
               )}
             </button>
           </form>
+        </div>
+          </div>
         </div>
       </div>
     </div>

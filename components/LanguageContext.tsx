@@ -21,10 +21,12 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.profitCalc': 'Profit Marketplace',
     'nav.adsCalc': 'Real Ads Spend (PPN 11%)',
     'nav.freeConsult': 'Konsultasi Gratis',
-    'hero.title1': 'Tingkatkan Revenue Bisnis Anda Lewat ',
-    'hero.titleAccent': 'Strategi Digital',
-    'hero.title2': ' yang Terukur',
-    'hero.subheadline': 'Bantu Brand Owner & UMKM scale up bisnis di TikTok & Social Media dengan Live Streaming, Konten Viral, dan Performance Ads berbasis data.',
+    'hero.titleHighlight': 'Digital Marketing',
+    'hero.titleMid': ' masih diurus ',
+    'hero.titleUnderline': 'sendiri',
+    'hero.titleEnd': '?',
+    'hero.subStart': 'Bareng Visibel urusan Digital Marketing ',
+    'hero.subHighlight': 'BERES',
     'price.title': 'Investasikan Pertumbuhan Brand Anda',
     'price.choose': 'PILIH PAKET',
     'price.bestSeller': 'BEST SELLER',
@@ -40,10 +42,12 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.profitCalc': 'Marketplace Profit',
     'nav.adsCalc': 'Real Ads Spend (VAT 11%)',
     'nav.freeConsult': 'Free Consultation',
-    'hero.title1': 'Boost Your Business Revenue Through ',
-    'hero.titleAccent': 'Measured Digital',
-    'hero.title2': ' Strategies',
-    'hero.subheadline': 'Helping Brand Owners & MSMEs scale up businesses on TikTok & Social Media with Live Streaming, Viral Content, and data-driven Performance Ads.',
+    'hero.titleHighlight': 'Digital Marketing',
+    'hero.titleMid': ' still handled ',
+    'hero.titleUnderline': 'on your own',
+    'hero.titleEnd': '?',
+    'hero.subStart': 'With Visibel, your Digital Marketing is ',
+    'hero.subHighlight': 'ALL SET',
     'price.title': 'Invest in Your Brand Growth',
     'price.choose': 'CHOOSE PLAN',
     'price.bestSeller': 'BEST SELLER',
@@ -63,7 +67,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const t = (key: string): string => {
-    return translations[language][key] || key;
+    return translations[language][key] ?? key;
   };
 
   return (
