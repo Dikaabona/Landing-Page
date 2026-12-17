@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, RotateCw, X, CheckCircle2, MessageSquare, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCw, X, CheckCircle2, MessageSquare } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 
 export interface SetupCardData {
@@ -275,14 +275,9 @@ const LivestreamSetup: React.FC = () => {
         {/* ================= MOBILE LAYOUT (< 768px): Original Swipe Slider ================= */}
         <div className="md:hidden">
           <div className="text-center mb-10">
-            <h3 className="text-[24px] font-[900] text-slate-900 leading-tight mb-4">
+            <h3 className="text-[24px] font-[900] text-slate-900 leading-tight">
               Our Livestream Setup
             </h3>
-            <p className="text-sm text-slate-500 max-w-4xl mx-auto leading-relaxed px-4 font-medium">
-              {language === 'en'
-                ? 'Professional live streaming setup with experienced and communicative hosts. All prices include hosts, operators, and full setup with no hidden fees.'
-                : 'Perangkat live streaming profesional dengan host berpengalaman dan komunikatif. Semua harga sudah termasuk host, operator, dan full setup tanpa biaya tambahan'}
-            </p>
           </div>
 
           <div className="relative group/arrows">
@@ -366,22 +361,11 @@ const LivestreamSetup: React.FC = () => {
                 selectedIdx !== null ? 'blur-md scale-[0.98] opacity-55 pointer-events-none' : ''
               }`}
             >
-              {/* Centered Headline & Description */}
+              {/* Centered Headline */}
               <div className="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center w-full max-w-[330px] lg:max-w-[440px] xl:max-w-[500px] px-4">
-                <h3 className="text-4xl lg:text-5xl xl:text-6xl font-[900] text-slate-900 leading-[1.08] tracking-tight mb-4">
+                <h3 className="text-4xl lg:text-5xl xl:text-6xl font-[900] text-slate-900 leading-[1.08] tracking-tight">
                   Our Livestream Setup
                 </h3>
-                <p className="text-sm lg:text-base xl:text-lg text-slate-600 leading-relaxed font-medium">
-                  {language === 'en'
-                    ? 'Professional live streaming setup with experienced and communicative hosts. All prices include hosts, operators, and full setup with no hidden fees.'
-                    : 'Perangkat live streaming profesional dengan host berpengalaman dan komunikatif. Semua harga sudah termasuk host, operator, dan full setup tanpa biaya tambahan'}
-                </p>
-                <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-yellow-700">
-                  <Sparkles size={14} className="text-yellow-500" />
-                  {language === 'en'
-                    ? 'Click any card to inspect setup'
-                    : 'Klik kartu untuk lihat detail setup'}
-                </p>
               </div>
 
               {/* 10 Scattered Floating Livestream Setup Cards */}

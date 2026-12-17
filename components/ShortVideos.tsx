@@ -13,16 +13,17 @@ interface ShortVideoItem {
 const VIDEOS: ShortVideoItem[] = [
   { id: 'palmeo-new-packaging', src: '/assets/aistudio/3._New_Packaging__86aeb3ba.MOV', labelId: 'Reel #01 · Palmeo Packaging', labelEn: 'Reel #01 · Palmeo Packaging' },
   { id: 'cwj-lookbook', src: '/assets/aistudio/1_c76c6c6b.MOV', labelId: 'Reel #02 · CWJ Lookbook', labelEn: 'Reel #02 · CWJ Lookbook' },
-  { id: '1JPDsuq_p-gXIleBrpMZRuMtMh3IW69Sa', labelId: 'Reel #03 · Product Hook', labelEn: 'Reel #03 · Product Hook' },
-  { id: '1D9cf2GpOUSnBOYHDKyzKUtAUP-Dpfv5J', labelId: 'Reel #04 · Creative Story', labelEn: 'Reel #04 · Creative Story' },
-  { id: '1k3nKvJYONidCJMBSHe7RTh4x6wTNQgp6', labelId: 'Reel #05 · Brand Showcase', labelEn: 'Reel #05 · Brand Showcase' },
-  { id: '1zTCh97o7gPxNvUOWDyBrDbqtZZ5Uu7aL', labelId: 'Reel #06 · Viral Concept', labelEn: 'Reel #06 · Viral Concept' },
-  { id: '1DlmMqCh_dDEMAmoPehuEf7Q8Om3N8-1z', labelId: 'Reel #07 · Studio Cut', labelEn: 'Reel #07 · Studio Cut' },
-  { id: '1qhlOmr2CCy4CbrKLyOHmc4iYVZrvLIRp', labelId: 'Reel #08 · Lifestyle Ads', labelEn: 'Reel #08 · Lifestyle Ads' },
-  { id: '1RQ0ViiCyO-DDPMnyHvAn1TvEfKjB7b7L', labelId: 'Reel #09 · Campaign Cut', labelEn: 'Reel #09 · Campaign Cut' },
-  { id: '1t56pAMIrIzydhFz0ERepaf0Yi0WvCex5', labelId: 'Reel #10 · Creator Edit', labelEn: 'Reel #10 · Creator Edit' },
-  { id: '1Jmk_UxEj1z_iEOvVWbA3FkiQGbdWIHBz', labelId: 'Reel #11 · Visual Motion', labelEn: 'Reel #11 · Visual Motion' },
-  { id: '1ikqbT6wblkdJjK19sTab77sgv2Huv_3G', labelId: 'Reel #12 · Conversion Ad', labelEn: 'Reel #12 · Conversion Ad' },
+  { id: 'palmeo-entertain', src: '/assets/aistudio/1._Entertaint__2bf90bd0.MOV', labelId: 'Reel #03 · Palmeo Storytelling', labelEn: 'Reel #03 · Palmeo Storytelling' },
+  { id: '1JPDsuq_p-gXIleBrpMZRuMtMh3IW69Sa', labelId: 'Reel #04 · Product Hook', labelEn: 'Reel #04 · Product Hook' },
+  { id: '1D9cf2GpOUSnBOYHDKyzKUtAUP-Dpfv5J', labelId: 'Reel #05 · Creative Story', labelEn: 'Reel #05 · Creative Story' },
+  { id: '1k3nKvJYONidCJMBSHe7RTh4x6wTNQgp6', labelId: 'Reel #06 · Brand Showcase', labelEn: 'Reel #06 · Brand Showcase' },
+  { id: '1zTCh97o7gPxNvUOWDyBrDbqtZZ5Uu7aL', labelId: 'Reel #07 · Viral Concept', labelEn: 'Reel #07 · Viral Concept' },
+  { id: '1DlmMqCh_dDEMAmoPehuEf7Q8Om3N8-1z', labelId: 'Reel #08 · Studio Cut', labelEn: 'Reel #08 · Studio Cut' },
+  { id: '1qhlOmr2CCy4CbrKLyOHmc4iYVZrvLIRp', labelId: 'Reel #09 · Lifestyle Ads', labelEn: 'Reel #09 · Lifestyle Ads' },
+  { id: '1RQ0ViiCyO-DDPMnyHvAn1TvEfKjB7b7L', labelId: 'Reel #10 · Campaign Cut', labelEn: 'Reel #10 · Campaign Cut' },
+  { id: '1t56pAMIrIzydhFz0ERepaf0Yi0WvCex5', labelId: 'Reel #11 · Creator Edit', labelEn: 'Reel #11 · Creator Edit' },
+  { id: '1Jmk_UxEj1z_iEOvVWbA3FkiQGbdWIHBz', labelId: 'Reel #12 · Visual Motion', labelEn: 'Reel #12 · Visual Motion' },
+  { id: '1ikqbT6wblkdJjK19sTab77sgv2Huv_3G', labelId: 'Reel #13 · Conversion Ad', labelEn: 'Reel #13 · Conversion Ad' },
 ];
 
 const ShortVideos: React.FC = () => {

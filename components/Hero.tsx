@@ -2,19 +2,39 @@ import React, { useEffect, useState } from 'react';
 import { useLanguage } from './LanguageContext';
 import VantaBackground from './VantaBackground';
 import RoughHighlight from './RoughHighlight';
-import { SOCIAL_MEDIA_DESIGNS } from './GraphicDesignPortfolio';
+import { SOCIAL_MEDIA_DESIGNS, getDesignImageUrl } from './GraphicDesignPortfolio';
 
-type IntroPhase = 'loader' | 'showcase' | 'done';
+type IntroPhase = 'loader' | 'fading' | 'done';
 
-const FAN_SLOTS = [
-  { left: '16%', top: '44%', rot: -9, z: 11 },
-  { left: '28%', top: '56%', rot: 5, z: 12 },
-  { left: '40%', top: '42%', rot: -5, z: 13 },
-  { left: '52%', top: '55%', rot: 4, z: 14 },
-  { left: '64%', top: '43%', rot: -6, z: 13 },
-  { left: '75%', top: '56%', rot: 7, z: 12 },
-  { left: '85%', top: '46%', rot: -3, z: 11 },
-];
+interface FanSlot {
+  left: string;
+  top: string;
+  rot: number;
+  z: number;
+}
+
+const getFanSlot = (slotIndex: number, total: number): FanSlot => {
+  if (total <= 1) {
+    return { left: '50%', top: '50%', rot: 0, z: 12 };
+  }
+
+  const progress = slotIndex / (total - 1);
+  const leftPercent = 8 + progress * 84;
+  const isUpperRow = slotIndex % 2 === 0;
+  // Gentle arch so cards frame the headline cleanly without obscuring the center letters
+  const archOffset = Math.sin(progress * Math.PI) * 5;
+  const topPercent = isUpperRow ? 29 - archOffset : 71 + archOffset;
+  const tiltMagnitude = 4 + ((slotIndex * 3) % 6);
+  const rot = isUpperRow ? -tiltMagnitude : tiltMagnitude;
+  const z = 11 + Math.round(Math.sin(progress * Math.PI) * 4);
+
+  return {
+    left: `${leftPercent.toFixed(1)}%`,
+    top: `${topPercent.toFixed(1)}%`,
+    rot,
+    z,
+  };
+};
 
 const Hero: React.FC = () => {
   const { language, t } = useLanguage();
@@ -38,35 +58,32 @@ const Hero: React.FC = () => {
     { id: '1KGiEEmKt0M28RWs5Y08RZfxH0US-azUX', name: 'TikTok MCN' },
   ];
 
-  const featuredDesigns = SOCIAL_MEDIA_DESIGNS.slice(0, 7);
+  // Automatically includes every photo added to Social Media Design
+  const featuredDesigns = SOCIAL_MEDIA_DESIGNS;
 
-  // Sequence matching preview1.mp4:
-  // 0.00s - 0.85s: White curtain + VISIBEL wordmark + bottom progress line
-  // 0.85s - 2.40s: Social Media Design image rises full-bleed, scales down into framed card, fades out
-  // 2.40s+: Hero revealed & Social Media Design cards fan smoothly behind VISIBEL
+  // Clean opening intro using only the original Visibel logo before revealing Hero
   useEffect(() => {
     if (introPhase === 'done') {
       const raf = window.requestAnimationFrame(() => setFanVisible(true));
       return () => window.cancelAnimationFrame(raf);
     }
 
-    const toShowcase = window.setTimeout(() => {
-      setIntroPhase('showcase');
-    }, 850);
+    if (introPhase === 'loader') {
+      const toFade = window.setTimeout(() => {
+        setIntroPhase('fading');
+      }, 950);
+      return () => window.clearTimeout(toFade);
+    }
 
     const toDone = window.setTimeout(() => {
       setIntroPhase('done');
-    }, 2400);
-
-    return () => {
-      window.clearTimeout(toShowcase);
-      window.clearTimeout(toDone);
-    };
+    }, 450);
+    return () => window.clearTimeout(toDone);
   }, [introPhase]);
 
-  // Subtle living shuffle of the fanned Social Media Design cards behind VISIBEL
+  // Subtle living shuffle of the fanned Social Media Design cards behind the headline
   useEffect(() => {
-    if (introPhase !== 'done') return;
+    if (introPhase !== 'done' || featuredDesigns.length <= 1) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia &&
@@ -91,45 +108,29 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative pt-28 sm:pt-36 pb-12 lg:pt-40 overflow-hidden bg-white">
-      {/* Preview1-inspired Opening Intro Curtain (00:00 -> 00:03) */}
+      {/* Opening Intro Curtain — Original Visibel Logo Only */}
       {introPhase !== 'done' && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-[70] bg-white flex items-center justify-center overflow-hidden"
+          className={`fixed inset-0 z-[70] bg-white flex items-center justify-center overflow-hidden transition-opacity duration-500 ease-out ${
+            introPhase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
         >
-          {/* Stage 1: Minimalist Visibel Logo + progress underline */}
           <div
-            className={`relative z-10 flex flex-col items-center transition-opacity duration-300 ${
-              introPhase === 'loader' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            className={`relative z-10 flex flex-col items-center transition-all duration-500 ease-out ${
+              introPhase === 'fading' ? 'scale-105 opacity-0' : 'scale-100 opacity-100'
             }`}
           >
             <img
               src="https://lh3.googleusercontent.com/d/1aGXJp0RwVbXlCNxqL_tAfHS5dc23h7nA"
               alt="Visibel Agency Logo"
-              className="h-14 sm:h-20 md:h-24 w-auto object-contain brightness-0 select-none"
+              className="h-16 sm:h-24 md:h-28 w-auto object-contain select-none"
               referrerPolicy="no-referrer"
             />
-            <div className="mt-4 w-44 sm:w-64 h-[3px] bg-slate-200 overflow-hidden rounded-full">
-              <div className="w-full h-full bg-slate-900 animate-intro-line" />
+            <div className="mt-5 w-44 sm:w-64 h-[3px] bg-slate-200 overflow-hidden rounded-full">
+              <div className="w-full h-full bg-yellow-500 animate-intro-line" />
             </div>
           </div>
-
-          {/* Stage 2: Rising Social Media Design showcase zooming into centered frame */}
-          {introPhase === 'showcase' && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white">
-              <div className="animate-intro-stage w-full h-full max-w-[1120px] max-h-[82vh] overflow-hidden shadow-[0_35px_90px_rgba(15,23,42,0.22)] bg-slate-100">
-                <img
-                  src={`https://lh3.googleusercontent.com/d/${featuredDesigns[0].id}`}
-                  alt={featuredDesigns[0].title}
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${featuredDesigns[0].id}`;
-                  }}
-                />
-              </div>
-            </div>
-          )}
 
           {/* Skip button for immediate user control */}
           <button
@@ -166,11 +167,12 @@ const Hero: React.FC = () => {
 
       <div className="max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-14 relative z-10">
         {/* Preview1 Hero Headline Overlay + Fanned Social Media Design Showcase */}
-        <div className="relative max-w-6xl mx-auto min-h-[190px] xs:min-h-[215px] sm:min-h-[285px] md:min-h-[330px] lg:min-h-[360px] flex items-center justify-center mb-6 sm:mb-10 py-6 sm:py-10">
-          {/* Sweeping Fanned Social Media Design Cards Behind Headline */}
+        <div className="relative max-w-6xl mx-auto min-h-[250px] xs:min-h-[275px] sm:min-h-[360px] md:min-h-[410px] lg:min-h-[440px] flex items-center justify-center mb-6 sm:mb-10 py-8 sm:py-12">
+          {/* Sweeping Fanned Social Media Design Cards Behind Headline (auto-synced with SOCIAL_MEDIA_DESIGNS) */}
           <div className="absolute inset-0 flex items-center justify-center">
             {featuredDesigns.map((design, idx) => {
-              const slot = FAN_SLOTS[(idx + cycleOffset) % FAN_SLOTS.length];
+              const slotIndex = (idx + cycleOffset) % featuredDesigns.length;
+              const slot = getFanSlot(slotIndex, featuredDesigns.length);
               const isHovered = hoveredDesignId === design.id;
               return (
                 <button
@@ -183,22 +185,24 @@ const Hero: React.FC = () => {
                   style={{
                     left: fanVisible ? slot.left : '-18%',
                     top: fanVisible ? slot.top : '38%',
-                    zIndex: isHovered ? 30 : slot.z,
+                    zIndex: isHovered ? 35 : slot.z,
                     transform: fanVisible
-                      ? `translate(-50%, -50%) rotate(${isHovered ? 0 : slot.rot}deg) scale(${isHovered ? 1.1 : 1})`
+                      ? `translate(-50%, -50%) rotate(${isHovered ? 0 : slot.rot}deg) scale(${isHovered ? 1.12 : 1})`
                       : 'translate(-50%, -50%) rotate(-16deg) scale(0.82)',
-                    opacity: fanVisible ? 1 : 0,
-                    transitionDelay: isHovered ? '0ms' : `${idx * 75}ms`,
+                    opacity: fanVisible ? (isHovered ? 1 : 0.88) : 0,
+                    transitionDelay: isHovered ? '0ms' : `${Math.min(idx, 10) * 65}ms`,
                   }}
-                  className="group/card absolute w-[76px] h-[76px] xs:w-[92px] xs:h-[92px] sm:w-[138px] sm:h-[138px] md:w-[166px] md:h-[166px] lg:w-[188px] lg:h-[188px] rounded-xl sm:rounded-2xl overflow-hidden bg-white border-2 border-white shadow-[0_18px_42px_rgba(15,23,42,0.16)] transition-all duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-[0_26px_55px_rgba(15,23,42,0.24)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+                  className="group/card absolute w-[68px] h-[68px] xs:w-[82px] xs:h-[82px] sm:w-[126px] sm:h-[126px] md:w-[152px] md:h-[152px] lg:w-[172px] lg:h-[172px] rounded-xl sm:rounded-2xl overflow-hidden bg-white border-2 border-white shadow-[0_16px_38px_rgba(15,23,42,0.15)] transition-all duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:shadow-[0_26px_55px_rgba(15,23,42,0.26)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
                 >
                   <img
-                    src={`https://lh3.googleusercontent.com/d/${design.id}`}
+                    src={getDesignImageUrl(design)}
                     alt={design.title}
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${design.id}`;
+                      if (!design.src) {
+                        e.currentTarget.src = `https://drive.google.com/uc?export=view&id=${design.id}`;
+                      }
                     }}
                   />
                 </button>
@@ -206,10 +210,15 @@ const Hero: React.FC = () => {
             })}
           </div>
 
-          {/* Main Headline Layered Cleanly Over the Fanned Cards */}
-          <div className="relative z-20 pointer-events-none text-center px-2 max-w-5xl mx-auto">
-            <h1 className="relative isolate text-[28px] xs:text-[34px] sm:text-5xl md:text-6xl lg:text-[72px] xl:text-[80px] font-[950] text-slate-950 leading-[1.16] sm:leading-[1.12] tracking-tight select-none [text-shadow:0_2px_22px_rgba(255,255,255,0.96),0_0_10px_rgba(255,255,255,0.9)]">
-              <span className="text-yellow-500 [text-shadow:0_2px_20px_rgba(255,255,255,0.95),0_1px_4px_rgba(15,23,42,0.22)]">
+          {/* Main Headline Layered Cleanly Over a Soft Luminous Cushion for Crystal-Clear Readability */}
+          <div className="relative z-20 pointer-events-none text-center px-5 sm:px-10 py-4 sm:py-6 max-w-5xl mx-auto">
+            {/* Feathered white radial veil behind text so yellow & dark typography always pop cleanly */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-6 -inset-y-4 sm:-inset-x-12 sm:-inset-y-8 rounded-[48px] bg-[radial-gradient(ellipse_78%_70%_at_50%_50%,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.92)_46%,rgba(255,255,255,0.62)_74%,rgba(255,255,255,0)_100%)] pointer-events-none"
+            />
+            <h1 className="relative z-10 isolate text-[28px] xs:text-[34px] sm:text-5xl md:text-6xl lg:text-[72px] xl:text-[80px] font-[950] text-slate-950 leading-[1.16] sm:leading-[1.12] tracking-tight select-none [text-shadow:0_2px_18px_rgba(255,255,255,0.98)]">
+              <span className="text-yellow-500 [text-shadow:0_2px_14px_rgba(255,255,255,0.98),0_1.5px_2px_rgba(120,53,15,0.3)]">
                 {t('hero.titleHighlight')}
               </span>
               {t('hero.titleMid')}
