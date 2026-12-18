@@ -19,6 +19,8 @@ export const SOCIAL_MEDIA_DESIGNS: DesignItem[] = [
   { id: '1xnaqtCrfAxXH-DTT97HAhd1oXug76w0G', title: 'Creative Banner 8' },
   { id: '17oGHgNbkin_kISgQwmIROcGudIym532m', title: 'Creative Banner 9' },
   { id: 'social-design-bakso-kanes', src: '/assets/aistudio/C_87a4785d.png', title: 'Creative Banner 10' },
+  { id: 'social-design-tok-alis', src: '/assets/aistudio/024_a8f995c3.png', title: 'Creative Banner 11' },
+  { id: 'social-design-yahboleh-arsy', src: '/assets/aistudio/Arsy__Full__ae670ab7.png', title: 'Creative Banner 12' },
 ];
 
 export const getDesignImageUrl = (item: DesignItem) =>
